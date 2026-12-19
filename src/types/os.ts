@@ -11,6 +11,8 @@ export interface AppManifest {
   id: string
   name: string
   icon: AppIconName
+  /** 设计稿导出的应用图标图片；配置后优先使用图片，未配置时用 icon 的 Lucide 占位图形 */
+  iconSrc?: string
   iconBackground?: string
   description?: string
   window: AppWindowConfig

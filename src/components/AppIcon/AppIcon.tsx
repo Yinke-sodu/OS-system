@@ -9,16 +9,30 @@ const ICONS: Record<AppIconName, typeof Folder> = {
 
 interface AppIconProps {
   icon: AppIconName
+  /** 设计稿应用图标图片，传入后优先展示图片 */
+  src?: string
   background?: string
   size?: number
   className?: string
 }
 
 /**
- * 统一应用图标：图标图形暂用 Lucide 占位（设计稿图标资源待替换）。
+ * 统一应用图标：优先使用设计稿导出的图标图片，缺失时用 Lucide 图形占位。
  * 尺寸遵循 Figma：桌面 52×52、圆角 13.74；顶部 Tab 20×20、圆角 4。
  */
-export function AppIcon({ icon, background, size = 52, className }: AppIconProps) {
+export function AppIcon({ icon, src, background, size = 52, className }: AppIconProps) {
+  if (src) {
+    return (
+      <img
+        src={src}
+        alt=""
+        draggable={false}
+        className={cn('shrink-0 object-contain drop-shadow-[0_2px_6px_rgba(9,9,12,0.18)]', className)}
+        style={{ width: size, height: size }}
+      />
+    )
+  }
+
   const Icon = ICONS[icon]
   const glyphSize = Math.max(12, Math.round(size * 0.5))
   const radius = size <= 20 ? 4 : Math.round(size * 0.2641 * 100) / 100

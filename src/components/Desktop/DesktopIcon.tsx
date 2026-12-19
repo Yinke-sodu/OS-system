@@ -19,7 +19,7 @@ export function DesktopIcon({ app, onOpen }: DesktopIconProps) {
       className="flex h-[130px] w-[130px] cursor-pointer flex-col items-center justify-center rounded-2xl outline-none transition-colors hover:bg-white/10 focus-visible:bg-white/10"
     >
       <span className="flex flex-col items-center gap-3">
-        <AppIcon icon={app.icon} background={app.iconBackground} />
+        <AppIcon icon={app.icon} src={app.iconSrc} background={app.iconBackground} />
         <span className="w-20 truncate text-center text-[12px] font-medium leading-[15.912px] tracking-[0.19px] text-[#F9F9F9]">
           {app.name}
         </span>

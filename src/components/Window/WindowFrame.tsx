@@ -68,7 +68,9 @@ export function WindowFrame({ windowState, children }: WindowFrameProps) {
         onPointerCancel={handlePointerUp}
         onDoubleClick={() => toggleMaximize(id)}
       >
-        {app && <AppIcon icon={app.icon} background={app.iconBackground} size={20} />}
+        {app && (
+          <AppIcon icon={app.icon} src={app.iconSrc} background={app.iconBackground} size={20} />
+        )}
         <span className="truncate font-inter text-[13px] font-semibold leading-[15.73px] text-[#161616]">
           {title}
         </span>

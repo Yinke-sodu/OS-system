@@ -1,3 +1,4 @@
+import fileManagerIcon from '@/assets/apps/file-manager.webp'
 import type { AppManifest } from '@/types/os'
 
 /**
@@ -8,7 +9,7 @@ export const APP_CONFIGS: AppManifest[] = [
     id: 'file-manager',
     name: '文件管理',
     icon: 'folder',
-    iconBackground: 'linear-gradient(135deg, #5B9BFF 0%, #3B6FE8 100%)',
+    iconSrc: fileManagerIcon,
     description: '文件管理',
     window: {
       width: 900,

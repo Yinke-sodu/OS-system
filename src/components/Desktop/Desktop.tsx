@@ -7,7 +7,6 @@ import { StatusBar } from './StatusBar'
 import { Dock } from '@/components/Dock/Dock'
 import { WindowLayer } from '@/components/Window/WindowLayer'
 import { DesktopIcon } from './DesktopIcon'
-import { DesktopRecycleBin } from './DesktopRecycleBin'
 
 /**
  * OS 桌面主容器：壁纸层 + 顶部状态栏 + 桌面图标网格 + 窗口层 + 底部信息栏。
@@ -44,7 +43,6 @@ export function Desktop() {
             <DesktopIcon key={app.id} app={app} onOpen={openApp} />
           ))}
         </div>
-        <DesktopRecycleBin />
       </div>
 
       <WindowLayer />

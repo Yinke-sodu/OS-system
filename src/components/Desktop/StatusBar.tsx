@@ -60,7 +60,12 @@ export function StatusBar() {
                     }
                   >
                     {app && (
-                      <AppIcon icon={app.icon} background={app.iconBackground} size={20} />
+                      <AppIcon
+                        icon={app.icon}
+                        src={app.iconSrc}
+                        background={app.iconBackground}
+                        size={20}
+                      />
                     )}
                     <span className="max-w-36 truncate font-inter text-[13px] font-semibold leading-[15.73px] text-[#F5F5F5]">
                       {win.title}
