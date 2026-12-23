@@ -34,3 +34,12 @@ export interface WindowState {
   zIndex: number
   status: WindowStatus
 }
+
+/** 应用启动器中的条目（设计稿 4359:13178 的 21 个应用） */
+export interface LauncherApp {
+  id: string
+  name: string
+  icon: string
+  /** 已接入 OS 的应用 id；未接入的占位应用不触发打开 */
+  appId?: string
+}

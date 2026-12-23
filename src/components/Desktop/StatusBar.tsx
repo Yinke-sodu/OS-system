@@ -6,13 +6,21 @@ import { useWindowStore } from '@/store/windowStore'
 const iconButtonClass =
   'flex h-8 w-8 cursor-pointer items-center justify-center rounded-[4px] text-[#F5F5F5] transition-colors hover:bg-white/10'
 
+const isMac = typeof navigator !== 'undefined' && /Mac|iPhone|iPad/.test(navigator.platform)
+const modKey = isMac ? '⌘' : 'Ctrl'
+
+interface StatusBarProps {
+  launcherOpen: boolean
+  onToggleLauncher: () => void
+}
+
 /**
  * 顶部状态栏（Figma：StatusBar-Dark，原 1440×48，现压缩为 40px 高）：
  * - 左侧：显示桌面、应用启动器、分隔线、运行中应用 Tab（任务栏切换）
  * - 右侧：传输 / 后台任务 / 消息 / 用户 占位入口
  * TODO(design): 右侧功能入口暂无业务逻辑，仅还原视觉占位。
  */
-export function StatusBar() {
+export function StatusBar({ launcherOpen, onToggleLauncher }: StatusBarProps) {
   const windows = useWindowStore((state) => state.windows)
   const activeWindowId = useWindowStore((state) => state.activeWindowId)
   const focusWindow = useWindowStore((state) => state.focusWindow)
@@ -33,9 +41,13 @@ export function StatusBar() {
         </button>
         <button
           type="button"
-          title="应用启动器"
+          title={`应用启动器 (${modKey}+K)`}
           aria-label="应用启动器"
-          className={iconButtonClass}
+          aria-haspopup="dialog"
+          aria-expanded={launcherOpen}
+          data-app-launcher-trigger
+          onClick={onToggleLauncher}
+          className={`${iconButtonClass}${launcherOpen ? ' bg-white/10' : ''}`}
         >
           <LayoutGrid size={20} strokeWidth={1.67} />
         </button>
