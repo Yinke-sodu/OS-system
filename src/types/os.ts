@@ -1,4 +1,4 @@
-export type AppIconName = 'folder' | 'trash'
+export type AppIconName = 'folder' | 'trash' | 'sparkles'
 
 export interface AppWindowConfig {
   width: number
@@ -14,6 +14,8 @@ export interface AppManifest {
   /** 设计稿导出的应用图标图片；配置后优先使用图片，未配置时用 icon 的 Lucide 占位图形 */
   iconSrc?: string
   iconBackground?: string
+  /** 外部应用地址：配置后在 OS 窗口内通过 iframe 加载该页面 */
+  externalUrl?: string
   description?: string
   window: AppWindowConfig
   showOnDesktop: boolean

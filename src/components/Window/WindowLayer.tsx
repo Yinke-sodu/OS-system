@@ -1,5 +1,7 @@
 import { getAppComponent } from '@/apps'
+import { getAppConfig } from '@/config/apps'
 import { useWindowStore } from '@/store/windowStore'
+import { ExternalAppView } from './ExternalAppView'
 import { WindowFrame } from './WindowFrame'
 
 /**
@@ -12,11 +14,16 @@ export function WindowLayer() {
     <div className="pointer-events-none absolute inset-x-0 bottom-8 top-12 z-10 overflow-hidden">
       {windows.map((windowState) => {
         if (windowState.status === 'minimized') return null
+        const app = getAppConfig(windowState.appId)
         const AppComponent = getAppComponent(windowState.appId)
-        if (!AppComponent) return null
+        if (!app || (!app.externalUrl && !AppComponent)) return null
         return (
           <WindowFrame key={windowState.id} windowState={windowState}>
-            <AppComponent />
+            {app.externalUrl ? (
+              <ExternalAppView url={app.externalUrl} title={windowState.title} />
+            ) : (
+              AppComponent && <AppComponent />
+            )}
           </WindowFrame>
         )
       })}

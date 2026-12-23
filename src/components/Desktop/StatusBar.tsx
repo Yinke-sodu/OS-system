@@ -4,7 +4,7 @@ import { getAppConfig } from '@/config/apps'
 import { useWindowStore } from '@/store/windowStore'
 
 const iconButtonClass =
-  'flex h-8 w-8 cursor-pointer items-center justify-center rounded-lg text-[#F5F5F5] transition-colors hover:bg-white/10'
+  'flex h-8 w-8 cursor-pointer items-center justify-center rounded-[4px] text-[#F5F5F5] transition-colors hover:bg-white/10'
 
 /**
  * 顶部状态栏（Figma：StatusBar-Dark，1440×48）：

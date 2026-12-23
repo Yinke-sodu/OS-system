@@ -1,10 +1,11 @@
-import { Folder, Trash2 } from 'lucide-react'
+import { Folder, Sparkles, Trash2 } from 'lucide-react'
 import type { AppIconName } from '@/types/os'
 import { cn } from '@/utils/cn'
 
 const ICONS: Record<AppIconName, typeof Folder> = {
   folder: Folder,
   trash: Trash2,
+  sparkles: Sparkles,
 }
 
 interface AppIconProps {
@@ -27,7 +28,7 @@ export function AppIcon({ icon, src, background, size = 52, className }: AppIcon
         src={src}
         alt=""
         draggable={false}
-        className={cn('shrink-0 object-contain drop-shadow-[0_2px_6px_rgba(9,9,12,0.18)]', className)}
+        className={cn('shrink-0 object-contain', className)}
         style={{ width: size, height: size }}
       />
     )
