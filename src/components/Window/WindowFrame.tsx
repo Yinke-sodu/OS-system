@@ -16,7 +16,7 @@ const isMac = typeof navigator !== 'undefined' && /Mac|iPhone|iPad/.test(navigat
 const modKey = isMac ? '⌘' : 'Ctrl'
 
 /**
- * 应用窗口容器：标题栏（40px，基于 Figma 4357:8222 等比缩小）+ 应用内容区。
+ * 应用窗口容器：标题栏（36px，基于 Figma 4357:8222 缩小）+ 应用内容区。
  * 标题栏：白色背景，左侧 macOS 风格交通灯按钮，标题居中。
  */
 export function WindowFrame({ windowState, children }: WindowFrameProps) {
@@ -55,10 +55,10 @@ export function WindowFrame({ windowState, children }: WindowFrameProps) {
         if (!active) focusWindow(id)
       }}
     >
-      {/* 标题栏（基于 Figma 4357:8222 等比缩小：白色 40px，交通灯左置，标题居中） */}
+      {/* 标题栏（基于 Figma 4357:8222 等比缩小：白色 36px，交通灯左置，标题居中） */}
       <header
         className={cn(
-          'relative flex h-10 shrink-0 items-center bg-white px-3',
+          'relative flex h-9 shrink-0 items-center bg-white px-3',
           maximized ? 'cursor-default' : 'cursor-grab active:cursor-grabbing',
         )}
         onPointerDown={handlePointerDown}

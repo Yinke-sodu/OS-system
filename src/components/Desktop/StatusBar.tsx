@@ -1,4 +1,4 @@
-import { ArrowUpDown, Bell, Layers, LayoutGrid, Monitor, User } from 'lucide-react'
+import { ArrowUpDown, Bell, Layers, LayoutGrid, Monitor, User, X } from 'lucide-react'
 import { AppIcon } from '@/components/AppIcon/AppIcon'
 import { getAppConfig } from '@/config/apps'
 import { useWindowStore } from '@/store/windowStore'
@@ -24,6 +24,7 @@ export function StatusBar({ launcherOpen, onToggleLauncher }: StatusBarProps) {
   const windows = useWindowStore((state) => state.windows)
   const activeWindowId = useWindowStore((state) => state.activeWindowId)
   const focusWindow = useWindowStore((state) => state.focusWindow)
+  const closeWindow = useWindowStore((state) => state.closeWindow)
   const minimizeAllWindows = useWindowStore((state) => state.minimizeAllWindows)
 
   return (
@@ -60,29 +61,42 @@ export function StatusBar({ launcherOpen, onToggleLauncher }: StatusBarProps) {
                 const app = getAppConfig(win.appId)
                 const active = win.id === activeWindowId && win.status !== 'minimized'
                 return (
-                  <button
+                  <div
                     key={win.id}
-                    type="button"
-                    title={win.title}
-                    onClick={() => focusWindow(win.id)}
                     className={
                       active
-                        ? 'flex h-8 cursor-pointer items-center gap-2 rounded-[10px] border border-[rgba(255,255,255,0.1)] bg-[rgba(255,255,255,0.078)] px-3 py-1.5'
-                        : 'flex h-8 cursor-pointer items-center gap-2 rounded-[10px] border border-transparent px-3 py-1.5 opacity-70 transition-colors hover:bg-white/5 hover:opacity-100'
+                        ? 'group flex h-8 items-center rounded-[10px] border border-[rgba(255,255,255,0.1)] bg-[rgba(255,255,255,0.078)]'
+                        : 'group flex h-8 items-center rounded-[10px] border border-transparent opacity-70 transition-colors hover:bg-white/5 hover:opacity-100'
                     }
                   >
-                    {app && (
-                      <AppIcon
-                        icon={app.icon}
-                        src={app.iconSrc}
-                        background={app.iconBackground}
-                        size={20}
-                      />
-                    )}
-                    <span className="max-w-36 truncate font-inter text-[13px] font-semibold leading-[15.73px] text-[#F5F5F5]">
-                      {win.title}
-                    </span>
-                  </button>
+                    <button
+                      type="button"
+                      title={win.title}
+                      onClick={() => focusWindow(win.id)}
+                      className="flex h-full cursor-pointer items-center gap-2 py-1.5 pl-3 pr-3 group-hover:pr-0 group-focus-within:pr-0"
+                    >
+                      {app && (
+                        <AppIcon
+                          icon={app.icon}
+                          src={app.iconSrc}
+                          background={app.iconBackground}
+                          size={20}
+                        />
+                      )}
+                      <span className="max-w-36 truncate font-inter text-[13px] font-semibold leading-[15.73px] text-[#F5F5F5]">
+                        {win.title}
+                      </span>
+                    </button>
+                    <button
+                      type="button"
+                      title="关闭"
+                      aria-label={`关闭 ${win.title}`}
+                      onClick={() => closeWindow(win.id)}
+                      className="ml-2 mr-3 hidden h-4 w-4 shrink-0 cursor-pointer items-center justify-center rounded-full text-[#F5F5F5] outline-none group-hover:flex group-focus-within:flex focus-visible:outline-2 focus-visible:outline-[#0a84ff]"
+                    >
+                      <X size={16} strokeWidth={2} />
+                    </button>
+                  </div>
                 )
               })}
             </div>
