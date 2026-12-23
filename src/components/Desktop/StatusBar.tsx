@@ -7,7 +7,7 @@ const iconButtonClass =
   'flex h-8 w-8 cursor-pointer items-center justify-center rounded-[4px] text-[#F5F5F5] transition-colors hover:bg-white/10'
 
 /**
- * 顶部状态栏（Figma：StatusBar-Dark，1440×48）：
+ * 顶部状态栏（Figma：StatusBar-Dark，原 1440×48，现压缩为 40px 高）：
  * - 左侧：显示桌面、应用启动器、分隔线、运行中应用 Tab（任务栏切换）
  * - 右侧：传输 / 后台任务 / 消息 / 用户 占位入口
  * TODO(design): 右侧功能入口暂无业务逻辑，仅还原视觉占位。
@@ -19,9 +19,9 @@ export function StatusBar() {
   const minimizeAllWindows = useWindowStore((state) => state.minimizeAllWindows)
 
   return (
-    <header className="absolute inset-x-0 top-0 z-40 flex h-12 items-center justify-between bg-[rgba(22,22,22,0.1)] px-4 shadow-[inset_0_0_0_1px_rgba(255,255,255,0.15)] backdrop-blur-[80px]">
+    <header className="absolute inset-x-0 top-0 z-40 flex h-10 items-center justify-between bg-[rgba(22,22,22,0.1)] px-4 shadow-[inset_0_0_0_1px_rgba(255,255,255,0.15)] backdrop-blur-[80px]">
       {/* 左侧 */}
-      <div className="flex h-12 items-center gap-1">
+      <div className="flex h-10 items-center gap-1">
         <button
           type="button"
           title="显示桌面"
@@ -79,7 +79,7 @@ export function StatusBar() {
       </div>
 
       {/* 右侧 */}
-      <div className="flex h-12 items-center gap-1">
+      <div className="flex h-10 items-center gap-1">
         <button type="button" title="传输" aria-label="传输" className={iconButtonClass}>
           <ArrowUpDown size={20} strokeWidth={1.67} />
         </button>

@@ -1,7 +1,4 @@
 import type { ReactNode } from 'react'
-import { Copy, Minus, Square, X } from 'lucide-react'
-import { AppIcon } from '@/components/AppIcon/AppIcon'
-import { getAppConfig } from '@/config/apps'
 import { useWindowStore } from '@/store/windowStore'
 import type { WindowState } from '@/types/os'
 import { cn } from '@/utils/cn'
@@ -12,22 +9,24 @@ interface WindowFrameProps {
   children: ReactNode
 }
 
-const controlButtonClass =
-  'flex h-6 w-6 cursor-pointer items-center justify-center rounded-md text-[#484849] transition-colors'
+const trafficLightClass =
+  'h-3 w-3 cursor-pointer rounded-full border-[0.5px] border-black/10 transition-[filter] hover:brightness-90 focus-visible:outline focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-[#0a84ff]'
+
+const isMac = typeof navigator !== 'undefined' && /Mac|iPhone|iPad/.test(navigator.platform)
+const modKey = isMac ? '⌘' : 'Ctrl'
 
 /**
- * 应用窗口容器：标题栏（44px，对齐 Figma 窗口草案）+ 应用内容区。
- * TODO(design): 设计稿仅提供居中窗口草案（900×650），标题栏与窗口控件视觉为占位实现，待 Window 视觉规范后替换。
+ * 应用窗口容器：标题栏（40px，基于 Figma 4357:8222 等比缩小）+ 应用内容区。
+ * 标题栏：白色背景，左侧 macOS 风格交通灯按钮，标题居中。
  */
 export function WindowFrame({ windowState, children }: WindowFrameProps) {
-  const { id, appId, title, x, y, width, height, zIndex, status } = windowState
+  const { id, title, x, y, width, height, zIndex, status } = windowState
   const activeWindowId = useWindowStore((state) => state.activeWindowId)
   const focusWindow = useWindowStore((state) => state.focusWindow)
   const closeWindow = useWindowStore((state) => state.closeWindow)
   const minimizeWindow = useWindowStore((state) => state.minimizeWindow)
   const toggleMaximize = useWindowStore((state) => state.toggleMaximize)
 
-  const app = getAppConfig(appId)
   const maximized = status === 'maximized'
   const active = activeWindowId === id
 
@@ -56,10 +55,10 @@ export function WindowFrame({ windowState, children }: WindowFrameProps) {
         if (!active) focusWindow(id)
       }}
     >
-      {/* 标题栏 */}
+      {/* 标题栏（基于 Figma 4357:8222 等比缩小：白色 40px，交通灯左置，标题居中） */}
       <header
         className={cn(
-          'flex h-11 shrink-0 items-center gap-2 border-b border-[#f4f4f7] bg-[#f9f9f9]/90 px-3 backdrop-blur',
+          'relative flex h-10 shrink-0 items-center bg-white px-3',
           maximized ? 'cursor-default' : 'cursor-grab active:cursor-grabbing',
         )}
         onPointerDown={handlePointerDown}
@@ -68,46 +67,37 @@ export function WindowFrame({ windowState, children }: WindowFrameProps) {
         onPointerCancel={handlePointerUp}
         onDoubleClick={() => toggleMaximize(id)}
       >
-        {app && (
-          <AppIcon icon={app.icon} src={app.iconSrc} background={app.iconBackground} size={20} />
-        )}
-        <span className="truncate font-inter text-[13px] font-semibold leading-[15.73px] text-[#161616]">
-          {title}
-        </span>
-
         <div
-          className="ml-auto flex items-center gap-1"
+          className="flex items-center gap-2"
           onPointerDown={(event) => event.stopPropagation()}
           onDoubleClick={(event) => event.stopPropagation()}
         >
           <button
             type="button"
-            title="最小化"
-            aria-label="最小化"
-            onClick={() => minimizeWindow(id)}
-            className={cn(controlButtonClass, 'hover:bg-black/5')}
-          >
-            <Minus size={14} strokeWidth={2} />
-          </button>
-          <button
-            type="button"
-            title={maximized ? '还原' : '最大化'}
-            aria-label={maximized ? '还原' : '最大化'}
-            onClick={() => toggleMaximize(id)}
-            className={cn(controlButtonClass, 'hover:bg-black/5')}
-          >
-            {maximized ? <Copy size={12} strokeWidth={2} /> : <Square size={12} strokeWidth={2} />}
-          </button>
-          <button
-            type="button"
-            title="关闭"
-            aria-label="关闭"
+            title={`关闭 (${modKey}+W)`}
+            aria-label={`关闭 (${modKey}+W)`}
             onClick={() => closeWindow(id)}
-            className={cn(controlButtonClass, 'hover:bg-[#F22A1F] hover:text-white')}
-          >
-            <X size={14} strokeWidth={2} />
-          </button>
+            className={cn(trafficLightClass, 'bg-[#FF736A]')}
+          />
+          <button
+            type="button"
+            title={`最小化 (${modKey}+M)`}
+            aria-label={`最小化 (${modKey}+M)`}
+            onClick={() => minimizeWindow(id)}
+            className={cn(trafficLightClass, 'bg-[#FEBC2E]')}
+          />
+          <button
+            type="button"
+            title={`${maximized ? '还原' : '最大化'} (${modKey}+Shift+F)`}
+            aria-label={`${maximized ? '还原' : '最大化'} (${modKey}+Shift+F)`}
+            onClick={() => toggleMaximize(id)}
+            className={cn(trafficLightClass, 'bg-[#19C332]')}
+          />
         </div>
+
+        <span className="pointer-events-none absolute left-1/2 top-1/2 max-w-[60%] -translate-x-1/2 -translate-y-1/2 truncate text-[15px] font-semibold leading-5 text-[#4C4C4C]">
+          {title}
+        </span>
       </header>
 
       {/* 应用内容 */}

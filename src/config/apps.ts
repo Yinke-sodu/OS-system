@@ -1,4 +1,6 @@
+import albumIcon from '@/assets/apps/album.webp'
 import fileManagerIcon from '@/assets/apps/file-manager.webp'
+import mobileDesignSpecIcon from '@/assets/apps/mobile-design-spec.webp'
 import yinkeAiIcon from '@/assets/apps/yinke-ai.webp'
 import type { AppManifest } from '@/types/os'
 
@@ -29,6 +31,36 @@ export const APP_CONFIGS: AppManifest[] = [
     iconBackground: 'linear-gradient(135deg, #8B7CFF 0%, #5B4BFF 100%)',
     description: 'Yinke AI',
     externalUrl: 'https://37r9c7w0ygw0hofquml.traesite.cn/',
+    window: {
+      width: 900,
+      height: 650,
+      minWidth: 640,
+      minHeight: 420,
+    },
+    showOnDesktop: true,
+  },
+  {
+    id: 'album',
+    name: '相册',
+    icon: 'image',
+    iconSrc: albumIcon,
+    description: '相册',
+    externalUrl: 'https://37p466j5gbv2f4s2i4p.traesite.cn/',
+    window: {
+      width: 900,
+      height: 650,
+      minWidth: 640,
+      minHeight: 420,
+    },
+    showOnDesktop: true,
+  },
+  {
+    id: 'mobile-design-spec',
+    name: '移动端设计规范',
+    icon: 'smartphone',
+    iconSrc: mobileDesignSpecIcon,
+    description: '移动端设计规范',
+    externalUrl: 'https://37p1qtw5ic7r832pi6o.traesite.cn/',
     window: {
       width: 900,
       height: 650,

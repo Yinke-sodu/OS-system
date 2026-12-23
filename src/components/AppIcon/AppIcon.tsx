@@ -1,4 +1,4 @@
-import { Folder, Sparkles, Trash2 } from 'lucide-react'
+import { Folder, Image, Smartphone, Sparkles, Trash2 } from 'lucide-react'
 import type { AppIconName } from '@/types/os'
 import { cn } from '@/utils/cn'
 
@@ -6,6 +6,8 @@ const ICONS: Record<AppIconName, typeof Folder> = {
   folder: Folder,
   trash: Trash2,
   sparkles: Sparkles,
+  image: Image,
+  smartphone: Smartphone,
 }
 
 interface AppIconProps {

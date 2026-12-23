@@ -1,4 +1,4 @@
-export type AppIconName = 'folder' | 'trash' | 'sparkles'
+export type AppIconName = 'folder' | 'trash' | 'sparkles' | 'image' | 'smartphone'
 
 export interface AppWindowConfig {
   width: number
@@ -33,10 +33,4 @@ export interface WindowState {
   height: number
   zIndex: number
   status: WindowStatus
-}
-
-export interface DeviceInfo {
-  name: string
-  ip: string
-  network: string
 }

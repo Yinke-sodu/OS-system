@@ -2,8 +2,7 @@ import { create } from 'zustand'
 import { getAppConfig } from '@/config/apps'
 import type { WindowState } from '@/types/os'
 
-export const TOP_BAR_HEIGHT = 48
-export const BOTTOM_BAR_HEIGHT = 32
+export const TOP_BAR_HEIGHT = 40
 
 interface WindowStore {
   windows: WindowState[]
@@ -46,7 +45,7 @@ export const useWindowStore = create<WindowStore>((set, get) => ({
     if (!app) return
 
     const layerWidth = window.innerWidth
-    const layerHeight = Math.max(window.innerHeight - TOP_BAR_HEIGHT - BOTTOM_BAR_HEIGHT, 200)
+    const layerHeight = Math.max(window.innerHeight - TOP_BAR_HEIGHT, 200)
     const width = Math.min(app.window.width, layerWidth - 32)
     const height = Math.min(app.window.height, layerHeight - 32)
     const cascade = (state.windows.length % 5) * 28
