@@ -1,9 +1,10 @@
 .dock {
-  --dock-panel: rgba(240, 240, 243, 0.8);
-  --dock-panel-edge: rgba(24, 24, 27, 0.07);
-  --dock-panel-highlight: rgba(255, 255, 255, 0.95);
-  --dock-panel-shadow:
-    0 22px 44px -22px rgba(24, 24, 27, 0.3), 0 6px 16px -10px rgba(24, 24, 27, 0.16);
+  --dock-panel: linear-gradient(
+    180deg,
+    rgba(255, 255, 255, 0.42) 0%,
+    rgba(255, 255, 255, 0.14) 48%,
+    rgba(255, 255, 255, 0.24) 100%
+  );
   --dock-tile: linear-gradient(180deg, #ffffff 0%, #f6f6f8 100%);
   --dock-tile-edge: rgba(24, 24, 27, 0.08);
   --dock-tile-highlight: rgba(255, 255, 255, 1);
@@ -28,12 +29,8 @@
   transform: translateX(-50%);
   border-radius: calc(var(--dock-base) * var(--dock-round) * 0.5 + var(--dock-pad));
   background: var(--dock-panel);
-  box-shadow:
-    inset 0 0 0 1px var(--dock-panel-edge),
-    inset 0 1px 0 var(--dock-panel-highlight),
-    var(--dock-panel-shadow);
-  -webkit-backdrop-filter: blur(20px) saturate(1.6);
-  backdrop-filter: blur(20px) saturate(1.6);
+  -webkit-backdrop-filter: blur(40px) saturate(190%) brightness(1.06);
+  backdrop-filter: blur(40px) saturate(190%) brightness(1.06);
   touch-action: none;
 }
 
