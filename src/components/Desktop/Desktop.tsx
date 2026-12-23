@@ -1,14 +1,14 @@
-import { useCallback, useEffect, useRef, useState } from 'react'
-import type { ChangeEvent } from 'react'
-import wallpaper from '@/assets/wallpaper.webp'
+import { useCallback, useEffect, useState } from 'react'
 import { AppIcon } from '@/components/AppIcon/AppIcon'
 import { AppLauncher } from '@/components/AppLauncher/AppLauncher'
 import { Dock } from '@/components/Dock/Dock'
+import { WALLPAPERS } from '@/mock/wallpapers'
 import { fetchDesktopApps } from '@/services/appService'
 import { useWindowStore } from '@/store/windowStore'
 import type { AppManifest } from '@/types/os'
 import { DesktopContextMenu } from './DesktopContextMenu'
 import { StatusBar } from './StatusBar'
+import { WallpaperPicker } from './WallpaperPicker'
 import { WindowLayer } from '@/components/Window/WindowLayer'
 
 /**
@@ -18,15 +18,17 @@ export function Desktop() {
   const [apps, setApps] = useState<AppManifest[]>([])
   const [launcherOpen, setLauncherOpen] = useState(false)
   const [contextMenu, setContextMenu] = useState<{ x: number; y: number } | null>(null)
-  const [wallpaperSrc, setWallpaperSrc] = useState(wallpaper)
-  const wallpaperInputRef = useRef<HTMLInputElement>(null)
-  const wallpaperUrlRef = useRef<string | null>(null)
+  const [wallpaperPickerOpen, setWallpaperPickerOpen] = useState(false)
+  const [wallpaperId, setWallpaperId] = useState(WALLPAPERS[0].id)
   const windows = useWindowStore((state) => state.windows)
   const openApp = useWindowStore((state) => state.openApp)
   const hasMaximizedWindow = windows.some((win) => win.status === 'maximized')
+  const selectedWallpaper =
+    WALLPAPERS.find((option) => option.id === wallpaperId) ?? WALLPAPERS[0]
   const closeLauncher = useCallback(() => setLauncherOpen(false), [])
   const toggleLauncher = useCallback(() => setLauncherOpen((open) => !open), [])
   const closeContextMenu = useCallback(() => setContextMenu(null), [])
+  const closeWallpaperPicker = useCallback(() => setWallpaperPickerOpen(false), [])
 
   const handleRefresh = useCallback(() => {
     setContextMenu(null)
@@ -35,23 +37,7 @@ export function Desktop() {
 
   const handleChangeWallpaper = useCallback(() => {
     setContextMenu(null)
-    wallpaperInputRef.current?.click()
-  }, [])
-
-  const handleWallpaperFileChange = (event: ChangeEvent<HTMLInputElement>) => {
-    const file = event.target.files?.[0]
-    if (!file) return
-    if (wallpaperUrlRef.current) URL.revokeObjectURL(wallpaperUrlRef.current)
-    const url = URL.createObjectURL(file)
-    wallpaperUrlRef.current = url
-    setWallpaperSrc(url)
-    event.target.value = ''
-  }
-
-  useEffect(() => {
-    return () => {
-      if (wallpaperUrlRef.current) URL.revokeObjectURL(wallpaperUrlRef.current)
-    }
+    setWallpaperPickerOpen(true)
   }, [])
 
   useEffect(() => {
@@ -92,7 +78,7 @@ export function Desktop() {
     >
       {/* 桌面壁纸 */}
       <img
-        src={wallpaperSrc}
+        src={selectedWallpaper.src}
         alt=""
         draggable={false}
         className="pointer-events-none absolute inset-0 h-full w-full object-cover"
@@ -129,13 +115,14 @@ export function Desktop() {
           onChangeWallpaper={handleChangeWallpaper}
         />
       )}
-      <input
-        ref={wallpaperInputRef}
-        type="file"
-        accept="image/*"
-        className="hidden"
-        onChange={handleWallpaperFileChange}
-      />
+      {wallpaperPickerOpen && (
+        <WallpaperPicker
+          options={WALLPAPERS}
+          selectedId={wallpaperId}
+          onSelect={setWallpaperId}
+          onClose={closeWallpaperPicker}
+        />
+      )}
     </main>
   )
 }
