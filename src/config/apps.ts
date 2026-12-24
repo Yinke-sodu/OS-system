@@ -1,6 +1,7 @@
 import albumIcon from '@/assets/apps/album.webp'
 import fileManagerIcon from '@/assets/apps/file-manager.webp'
 import mobileDesignSpecIcon from '@/assets/apps/mobile-design-spec.webp'
+import veaMaterialIcon from '@/assets/apps/vea-material.webp'
 import yinkeAiIcon from '@/assets/apps/yinke-ai.webp'
 import type { AppManifest } from '@/types/os'
 
@@ -46,6 +47,21 @@ export const APP_CONFIGS: AppManifest[] = [
     iconSrc: albumIcon,
     description: '相册',
     externalUrl: 'https://37p466j5gbv2f4s2i4p.traesite.cn/',
+    window: {
+      width: 900,
+      height: 650,
+      minWidth: 640,
+      minHeight: 420,
+    },
+    showOnDesktop: true,
+  },
+  {
+    id: 'vea-material',
+    name: 'VEA 智能素材',
+    icon: 'sparkles',
+    iconSrc: veaMaterialIcon,
+    description: 'VEA 智能素材工作台',
+    externalUrl: 'https://37rpbaz3a4bgirj64e4.traesite.cn/',
     window: {
       width: 900,
       height: 650,
