@@ -73,7 +73,7 @@ export function StatusBar({ launcherOpen, onToggleLauncher }: StatusBarProps) {
                       type="button"
                       title={win.title}
                       onClick={() => focusWindow(win.id)}
-                      className="flex h-full cursor-pointer items-center gap-2 py-1.5 pl-3 pr-3 group-hover:pr-0 group-focus-within:pr-0"
+                      className="flex h-full cursor-pointer items-center gap-2 py-1.5 pl-3 pr-3 transition-[padding-right] duration-200 ease-out group-hover:pr-0 group-focus-within:pr-0"
                     >
                       {app && (
                         <AppIcon
@@ -87,15 +87,18 @@ export function StatusBar({ launcherOpen, onToggleLauncher }: StatusBarProps) {
                         {win.title}
                       </span>
                     </button>
-                    <button
-                      type="button"
-                      title="关闭"
-                      aria-label={`关闭 ${win.title}`}
-                      onClick={() => closeWindow(win.id)}
-                      className="ml-2 mr-3 hidden h-4 w-4 shrink-0 cursor-pointer items-center justify-center rounded-full text-[#F5F5F5] outline-none group-hover:flex group-focus-within:flex focus-visible:outline-2 focus-visible:outline-[#0a84ff]"
-                    >
-                      <X size={16} strokeWidth={2} />
-                    </button>
+                    {/* 关闭按钮：宽度 0 → 28px 展开，ease-out（先快后慢）配合淡入 */}
+                    <div className="flex w-0 shrink-0 items-center overflow-hidden opacity-0 transition-[width,opacity] duration-200 ease-out group-hover:w-9 group-hover:opacity-100 group-focus-within:w-9 group-focus-within:opacity-100">
+                      <button
+                        type="button"
+                        title="关闭"
+                        aria-label={`关闭 ${win.title}`}
+                        onClick={() => closeWindow(win.id)}
+                        className="ml-2 mr-3 flex h-4 w-4 shrink-0 cursor-pointer items-center justify-center rounded-full text-[#F5F5F5] outline-none focus-visible:outline-2 focus-visible:outline-[#0a84ff]"
+                      >
+                        <X size={16} strokeWidth={2} />
+                      </button>
+                    </div>
                   </div>
                 )
               })}
