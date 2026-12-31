@@ -87,7 +87,7 @@ export function StatusBar({ launcherOpen, onToggleLauncher }: StatusBarProps) {
                         {win.title}
                       </span>
                     </button>
-                    {/* 关闭按钮：宽度 0 → 28px 展开，ease-out（先快后慢）配合淡入 */}
+                    {/* 关闭按钮：宽度 0 → 36px 展开，ease-out（先快后慢）配合淡入 */}
                     <div className="flex w-0 shrink-0 items-center overflow-hidden opacity-0 transition-[width,opacity] duration-200 ease-out group-hover:w-9 group-hover:opacity-100 group-focus-within:w-9 group-focus-within:opacity-100">
                       <button
                         type="button"
